@@ -7,18 +7,18 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"skill_hunter/internal/nix"
-	"skill_hunter/internal/nixfile"
+	"focus/internal/nix"
+	"focus/internal/nixfile"
 )
 
 var installCmd = &cobra.Command{
 	Use:   "install [package]",
 	Short: "パッケージをインストールする",
-	Long: `指定されたパッケージを skill-hunter-packages.nix に追加し、home-manager switch を実行してインストールします。
+	Long: `指定されたパッケージを focus-packages.nix に追加し、home-manager switch を実行してインストールします。
 
 例:
- skill_hunter install ripgrep
- skill_hunter install fzf`,
+ focus install ripgrep
+ focus install fzf`,
 	Args: cobra.ExactArgs(1),
 	RunE: runInstall,
 }
@@ -82,7 +82,7 @@ func runInstall(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("パッケージの追加に失敗: %w", err)
 	}
 
-	fmt.Println("☑️ skill-hunter-packages.nix に追加しました")
+	fmt.Println("☑️ focus-packages.nix に追加しました")
 
 	// Flake環境の場合、git addを実行
 	if cfg.UseFlake {

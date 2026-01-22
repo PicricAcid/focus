@@ -8,17 +8,17 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"skill_hunter/internal/config"
+	"focus/internal/config"
 )
 
 var initCmd = &cobra.Command{
 	Use:   "init",
-	Short: "skill_hunterの初期設定を行う",
-	Long: `対話的にskill_hunterの初期設定を行います。
+	Short: "focusの初期設定を行う",
+	Long: `対話的にfocusの初期設定を行います。
 以下の情報を設定します:
 - 設定ファイルの保存先
 - home.nixのパス
-- skill-hunter-packages.nixのパス`,
+- focus-packages.nixのパス`,
 	RunE: runInit,
 }
 
@@ -29,14 +29,14 @@ func init() {
 func runInit(cmd *cobra.Command, args []string) error {
 	reader := bufio.NewReader(os.Stdin)
 
-	fmt.Println("skill_hunterの初期設定を開始します")
+	fmt.Println("focusの初期設定を開始します")
 	fmt.Println()
 
-	fmt.Printf("設定ファイルの保存先 [./skill_hunter.toml]: ")
+	fmt.Printf("設定ファイルの保存先 [./focus.toml]: ")
 	configPathInput, _ := reader.ReadString('\n')
 	configPathInput = strings.TrimSpace(configPathInput)
 
-	savePath := "./skill_hunter.toml"
+	savePath := "./focus.toml"
 	if configPathInput != "" {
 		savePath = configPathInput
 	}
@@ -74,9 +74,9 @@ func runInit(cmd *cobra.Command, args []string) error {
 	}
 
 	homeNixDir := filepath.Dir(expandedHomeNix)
-	packagesFilePath := filepath.Join(homeNixDir, "skill-hunter-packages.nix")
+	packagesFilePath := filepath.Join(homeNixDir, "focus-packages.nix")
 
-	fmt.Printf("skill-hunter-packages.nixのパス [%s]: ", packagesFilePath)
+	fmt.Printf("focus-packages.nixのパス [%s]: ", packagesFilePath)
 	packagesInput, _ := reader.ReadString('\n')
 	packagesInput = strings.TrimSpace(packagesInput)
 
@@ -122,7 +122,7 @@ func runInit(cmd *cobra.Command, args []string) error {
 	fmt.Println()
 	fmt.Println("初期設定が完了しました！")
 	fmt.Println("次のコマンドでパッケージをインストールできます:")
-	fmt.Println("	skill_hunter install <package>")
+	fmt.Println("	focus install <package>")
 
 	return nil
 }
@@ -134,7 +134,7 @@ func createPackagesFile(path string) error {
 
 	content := `{ pkgs, ... }: {
 		home.packages = with pkgs; [
-			# skill_hunterでインストールしたパッケージ
+			# focusでインストールしたパッケージ
 		];
 	}
 	`

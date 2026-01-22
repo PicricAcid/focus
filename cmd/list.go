@@ -3,18 +3,18 @@ package cmd
 import (
 	"fmt"
 	"github.com/spf13/cobra"
-	"skill_hunter/internal/nix"
-	"skill_hunter/internal/nixfile"
+	"focus/internal/nix"
+	"focus/internal/nixfile"
 )
 
 var listCmd = &cobra.Command{
 	Use:   "list",
 	Short: "インストール済みパッケージの一覧を表示する",
-	Long: `skill_hunterでインストールしたパッケージの一覧を表示します。
+	Long: `focusでインストールしたパッケージの一覧を表示します。
 各パッケージのバージョン情報も取得します。
 
 例:
- skill_hunter list`,
+ focus list`,
 	RunE: runList,
 }
 

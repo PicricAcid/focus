@@ -6,7 +6,7 @@ import (
 	"os/exec"
 
 	"github.com/spf13/cobra"
-	"skill_hunter/internal/config"
+	"focus/internal/config"
 )
 
 var (
@@ -14,17 +14,17 @@ var (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "skill_hunter",
+	Use:   "focus",
 	Short: "Nix/Home-Manager パッケージ管理ツール",
-	Long: `skill_hunterはNix/Home-ManagerのパッケージをHomebrewのような直感的なCLIで管理するツールです。
+	Long: `focusはNix/Home-ManagerのパッケージをHomebrewのような直感的なCLIで管理するツールです。
 
 e.g.
-	skill_hunter init		# 初期設定
-	skill_hunter install ripgrep	# パッケージインストール
-	skill_hunter list		# インストール済みパッケージ一覧
-	skill_hunter uninstall ripgrep	# パッケージ削除
-	skill_hunter search fzf		# パッケージ検索
-	skill_hunter update ripgrep	# パッケージ更新`,
+	focus init		# 初期設定
+	focus install ripgrep	# パッケージインストール
+	focus list		# インストール済みパッケージ一覧
+	focus uninstall ripgrep	# パッケージ削除
+	focus search fzf	# パッケージ検索
+	focus update ripgrep	# パッケージ更新`,
 }
 
 func Execute() error {
@@ -40,14 +40,14 @@ func getConfigPath() string {
 		return configPath
 	}
 
-	if envPath := os.Getenv("SKILL_HUNTER_CONFIG"); envPath != "" {
+	if envPath := os.Getenv("FOCUS_CONFIG"); envPath != "" {
 		return envPath
 	}
 
 	candidates := []string{
-		"./skill_hunter.toml",
-		"~/.skill_hunter.toml",
-		"~/.config/skill_hunter/config.toml",
+		"./focus.toml",
+		"~/.focus.toml",
+		"~/.config/focus/config.toml",
 	}
 
 	for _, path := range candidates {
@@ -56,14 +56,14 @@ func getConfigPath() string {
 		}
 	}
 
-	return "./skill_hunter.toml"
+	return "./focus.toml"
 }
 
 func loadConfig() (*config.Config, error) {
 	path := getConfigPath()
 
 	if !config.Exists(path) {
-		return nil, fmt.Errorf("設定ファイルが見つかりません: %s\n'skill_hunter initを実行して初期設定を行ってください", path)
+		return nil, fmt.Errorf("設定ファイルが見つかりません: %s\n'focus init'を実行して初期設定を行ってください", path)
 	}
 
 	return config.Load(path)

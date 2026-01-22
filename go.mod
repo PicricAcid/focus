@@ -1,4 +1,4 @@
-module skill_hunter
+module focus
 
 go 1.25
 

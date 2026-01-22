@@ -4,8 +4,8 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-	"skill_hunter/internal/nix"
-	"skill_hunter/internal/nixfile"
+	"focus/internal/nix"
+	"focus/internal/nixfile"
 )
 
 var updateCmd = &cobra.Command{
@@ -18,8 +18,8 @@ var updateCmd = &cobra.Command{
 このコマンドは home-manager switch を実行して更新を適用します。
 
 例:
- skill_hunter update		# 全パッケージ更新
- skill_hunter update ripgrep	# ripgrepが含まれることを確認してから更新`,
+ focus update		# 全パッケージ更新
+ focus update ripgrep	# ripgrepが含まれることを確認してから更新`,
 	Args: cobra.MaximumNArgs(1),
 	RunE: runUpdate,
 }

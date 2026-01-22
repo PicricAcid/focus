@@ -221,7 +221,7 @@ func (m *Manager) generateContent(packages []string) string {
 	builder.WriteString("	home.packages = with pkgs; [\n")
 
 	if len(packages) == 0 {
-		builder.WriteString("	# skill_hunter でインストールしたパッケージ\n")
+		builder.WriteString("	# focus でインストールしたパッケージ\n")
 	} else {
 		for _, pkg := range packages {
 			builder.WriteString(fmt.Sprintf("	%s\n", pkg))

@@ -7,19 +7,19 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"skill_hunter/internal/nix"
-	"skill_hunter/internal/nixfile"
+	"focus/internal/nix"
+	"focus/internal/nixfile"
 )
 
 var uninstallCmd = &cobra.Command{
 	Use:   "uninstall [package]",
 	Short: "パッケージをアンインストールする",
-	Long: `指定されたパッケージを skill-hunter-packages.nix から削除し、
+	Long: `指定されたパッケージを focus-packages.nix から削除し、
 home-manager switch を実行してアンインストールします。
 
 例:
- skill_hunter uninstall ripgrep
- skill_hunter uninstall fzf`,
+ focus uninstall ripgrep
+ focus uninstall fzf`,
 	Args: cobra.ExactArgs(1),
 	RunE: runUninstall,
 }
@@ -71,7 +71,7 @@ func runUninstall(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("パッケージの削除に失敗: %w", err)
 	}
 
-	fmt.Println("☑️ skill-hunter-packages.nix から削除しました")
+	fmt.Println("☑️ focus-packages.nix から削除しました")
 
 	// Flake環境の場合、git addを実行
 	if cfg.UseFlake {

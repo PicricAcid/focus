@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-	"skill_hunter/internal/nix"
+	"focus/internal/nix"
 )
 
 var searchCmd = &cobra.Command{
@@ -13,8 +13,8 @@ var searchCmd = &cobra.Command{
 	Long: `nixpkgs から指定されたキーワードでパッケージを検索します。
 
 例:
- skill_hunter search ripgrep
- skill_hunter search editor`,
+ focus search ripgrep
+ focus search editor`,
 	Args: cobra.ExactArgs(1),
 	RunE: runSearch,
 }

@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
-	"skill_hunter/cmd"
+	"focus/cmd"
 )
 
 func main() {

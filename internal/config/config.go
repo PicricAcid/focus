@@ -21,7 +21,7 @@ func DefaultConfigPath() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("ホームディレクトリの取得に失敗: %w", err)
 	}
-	return filepath.Join(homeDir, ".config", "skill_hunter", "config.toml"), nil
+	return filepath.Join(homeDir, ".config", "focus", "config.toml"), nil
 }
 
 func Load(configPath string) (*Config, error) {
