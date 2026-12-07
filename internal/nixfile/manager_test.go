@@ -3,6 +3,7 @@ package nixfile
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -274,6 +275,37 @@ func TestGetDiffAdd(t *testing.T) {
 	// diffに"+"記号が含まれていることを確認
 	if diff == "" {
 		t.Error("Diff should not be empty")
+	}
+}
+
+// TestGetDiffAddPlusPosition ensures "+" is on the added package line only
+func TestGetDiffAddPlusPosition(t *testing.T) {
+	tmpDir := t.TempDir()
+	nixFilePath := filepath.Join(tmpDir, "packages.nix")
+
+	content := `{ pkgs, ... }: {
+  home.packages = with pkgs; [
+    cargo
+    docker
+    tree
+  ];
+}
+`
+	if err := os.WriteFile(nixFilePath, []byte(content), 0644); err != nil {
+		t.Fatalf("Failed to create test file: %v", err)
+	}
+
+	diff, err := NewManager(nixFilePath).GetDiff("colima", true)
+	if err != nil {
+		t.Fatalf("GetDiff failed: %v", err)
+	}
+
+	for _, line := range strings.Split(diff, "\n") {
+		plus := strings.HasPrefix(line, "+")
+		isColima := strings.Contains(line, "colima")
+		if plus != isColima {
+			t.Errorf("unexpected line marker: %q\n%s", line, diff)
+		}
 	}
 }
 

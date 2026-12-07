@@ -120,7 +120,10 @@ func (m *Manager) GetDiff(packageName string, isAdd bool) (string, error) {
 
 	if isAdd {
 		before = packages
-		after = append(packages, packageName)
+		// before と配列を共有しないようコピーしてからソートする
+		after = make([]string, 0, len(packages)+1)
+		after = append(after, packages...)
+		after = append(after, packageName)
 		sort.Strings(after)
 	} else {
 		before = packages
